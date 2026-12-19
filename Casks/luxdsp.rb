@@ -4,9 +4,9 @@
 cask "luxdsp" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.3.7"
-  sha256 arm:   "776f9d4e0cd714aa0fd2514775e4a1e032aa31062c010d2c9d8cdaee8e73f046",
-         intel: "5abe3b88afd552ef3cc6283ba6901d006900148e5c8fe4b774a22da2c5e639b8"
+  version "0.3.8"
+  sha256 arm:   "e9425ae8595d00382ffb452084a0dfcc395e18ee2149462a8024f60d5975c462",
+         intel: "58c9afe50a5e3b5d11f8cc85b943886a9c58c5890b37de14f0ad4d52b08a501f"
 
   url "https://github.com/LuxHPA/luxdsp/releases/download/#{version}/luxdsp-macos-#{arch}.dmg"
   name "LuxDSP"
