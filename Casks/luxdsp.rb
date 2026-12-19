@@ -13,11 +13,13 @@ cask "luxdsp" do
   desc "Server of Lux High Precision Audio"
   homepage "https://luxhpa.github.io/"
 
+  depends_on :macos
+
   app "LuxDSP.app"
 
   # The app is not notarized: without the quarantine of the download it opens like any other
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/LuxDSP.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/LuxDSP.app"]
   end
 
   zap trash: "~/Library/Application Support/LuxDSP"
