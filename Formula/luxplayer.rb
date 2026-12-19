@@ -4,11 +4,16 @@
 class Luxplayer < Formula
   desc "Network audio player of Lux High Precision Audio"
   homepage "https://luxhpa.github.io/"
-  url "https://github.com/LuxHPA/luxplayer/releases/download/0.3.2/luxplayer-macos-arm64.tar.gz"
-  sha256 "bdbd5ca808e5ee2742bcc48ca13a3e8eae5b601a9d9a1d879742a05239b2e2d1"
   license "GPL-3.0-or-later"
 
-  depends_on arch: :arm64
+  if Hardware::CPU.arm?
+    url "https://github.com/LuxHPA/luxplayer/releases/download/0.3.3/luxplayer-macos-arm64.tar.gz"
+    sha256 "a8171bf752f35cdf752eb283cdeb9359d96c6e7412a15c84cb4cbb419ae07f80"
+  else
+    url "https://github.com/LuxHPA/luxplayer/releases/download/0.3.3/luxplayer-macos-x64.tar.gz"
+    sha256 "84631d593283f1487b90ecf3c37cb3b9c8917ebcff17d2a5ff31ae58c0afa7b1"
+  end
+
   depends_on :macos
 
   def install
