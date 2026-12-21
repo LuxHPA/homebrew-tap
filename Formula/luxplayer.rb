@@ -23,8 +23,8 @@ class Luxplayer < Formula
     doc.install "doc/luxplayer.pdf", "doc/licenses"
     (libexec/"luxplayer-service").write <<~SH
       #!/bin/sh
-      # The player of brew services, with the options of #{etc}/luxplayer/luxplayer.env
-      . "#{etc}/luxplayer/luxplayer.env"
+      # The player of brew services, with the options of #{etc}/luxplayer/luxplayer.env when it exists
+      [ -f "#{etc}/luxplayer/luxplayer.env" ] && . "#{etc}/luxplayer/luxplayer.env"
       exec "#{opt_libexec}/luxplayer" $LUXPLAYER_OPTIONS
     SH
     chmod 0755, libexec/"luxplayer-service"
@@ -34,9 +34,9 @@ class Luxplayer < Formula
     unless_path_exists "luxplayer/luxplayer.env", base: :etc do
       mkdir_p "luxplayer", base: :etc
       write_file "luxplayer/luxplayer.env",
-                 "# The options of luxplayer(1), separated by spaces; a value cannot contain a\n" \
-                 "# space. -w names the LuxDSP server and -I the stable player ID.\n" \
-                 "LUXPLAYER_OPTIONS=-w 192.168.1.10 -I living-room -o default\n",
+                 "# The options of luxplayer(1). -w names the LuxDSP server; without it the\n" \
+                 "# player finds LuxDSP on the network.\n" \
+                 "#LUXPLAYER_OPTIONS=-w 192.168.1.10\n",
                  base: :etc
     end
   end
