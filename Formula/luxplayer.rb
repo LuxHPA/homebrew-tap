@@ -7,11 +7,11 @@ class Luxplayer < Formula
   license "GPL-3.0-or-later"
 
   if Hardware::CPU.arm?
-    url "https://github.com/LuxHPA/luxplayer/releases/download/0.4.0/luxplayer-macos-arm64.tar.gz"
-    sha256 "48d9d1806d5accf0ef0058f372c2d93b9093303a69bff430db55fb08ee7136f1"
+    url "https://github.com/LuxHPA/luxplayer/releases/download/0.4.1/luxplayer-macos-arm64.tar.gz"
+    sha256 "b26a744b138a3bed2392cf1ac0c3c163eac31ac9d7c0c3a63c7cfe2986e9f009"
   else
-    url "https://github.com/LuxHPA/luxplayer/releases/download/0.4.0/luxplayer-macos-x64.tar.gz"
-    sha256 "4c4b734b0e8ab64cd13f6af0617e1c6bce698aee34e738e600c154ea77797fae"
+    url "https://github.com/LuxHPA/luxplayer/releases/download/0.4.1/luxplayer-macos-x64.tar.gz"
+    sha256 "1292d44134c038732dd6114f52974ff34ab5c3f412c5f61dacfef921214a1f3e"
   end
 
   depends_on :macos
